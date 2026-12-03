@@ -11,11 +11,11 @@ export function Header({ logoUrl }: { logoUrl?: string | null }) {
           </div>
         )}
       </div>
-      
+
       {/* Top Center: Grey phrase */}
       <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2">
         <span className="text-gray-400 font-medium text-xs sm:text-sm tracking-[0.2em] uppercase bg-gray-50 px-3 py-1 rounded-full border border-gray-100">
-          topmarkah
+          topmarkahWomen
         </span>
       </div>
     </header>

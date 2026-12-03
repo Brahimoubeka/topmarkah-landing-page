@@ -30,7 +30,7 @@ function YouTubeEmbed({ url }: { url: string }) {
             alt="Video thumbnail"
             className="w-full h-full object-cover opacity-80 group-hover:opacity-70 transition-opacity"
             onError={e => {
-              ;(e.target as HTMLImageElement).src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`
+              ; (e.target as HTMLImageElement).src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`
             }}
             loading="lazy"
             decoding="async"
@@ -114,22 +114,20 @@ function ImageSlideshow({
   return (
     <div className="relative select-none w-full">
       <div
-        className={`group relative w-full bg-gray-900 overflow-hidden rounded-none sm:rounded-3xl shadow-xl sm:border border-gray-100/60 ${
-          isAuto ? 'aspect-auto' : ''
-        }`}
+        className={`group relative w-full bg-gray-900 overflow-hidden rounded-none sm:rounded-3xl shadow-xl sm:border border-gray-100/60 ${isAuto ? 'aspect-auto' : ''
+          }`}
         style={aspectStyle ? { aspectRatio: aspectStyle } : undefined}
       >
         <img
           key={current}
           src={images[current]}
           alt={`Product ${current + 1}`}
-          className={`w-full ${
-            isAuto
+          className={`w-full ${isAuto
               ? 'h-auto block'
               : imageFit === 'contain'
-              ? 'h-full object-contain'
-              : 'h-full object-cover'
-          } transition-all duration-500 group-hover:scale-[1.01]`}
+                ? 'h-full object-contain'
+                : 'h-full object-cover'
+            } transition-all duration-500 group-hover:scale-[1.01]`}
           fetchPriority="high"
           loading="eager"
           decoding="async"
@@ -190,11 +188,10 @@ function ImageSlideshow({
             <button
               key={i}
               onClick={() => setCurrent(i)}
-              className={`w-13 h-13 sm:w-16 sm:h-16 rounded-xl overflow-hidden transition-all border ${
-                i === current
+              className={`w-13 h-13 sm:w-16 sm:h-16 rounded-xl overflow-hidden transition-all border ${i === current
                   ? 'ring-2 ring-primary scale-105 shadow-md border-transparent'
                   : 'opacity-60 hover:opacity-100 border-gray-200 bg-white'
-              }`}
+                }`}
             >
               <img
                 src={src}
@@ -293,7 +290,7 @@ export function HeroSection({ section, product, isAlt = false, logoUrl }: any) {
       {/* Top Center: topmarkah phrase */}
       <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2">
         <span className="text-white/95 font-medium text-xs sm:text-sm tracking-[0.2em] uppercase bg-black/40 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/20 shadow-sm">
-          topmarkah
+          topmarkahWomen
         </span>
       </div>
     </div>
@@ -305,9 +302,8 @@ export function HeroSection({ section, product, isAlt = false, logoUrl }: any) {
       {/* Product Title */}
       {heroTitle && (
         <h1
-          className={`font-black tracking-tight leading-tight inline-flex items-center gap-2 justify-center drop-shadow-md mb-1.5 ${
-            !titleStyle.fontSize ? 'text-2xl sm:text-4xl' : ''
-          } ${fontClass} glow-title`}
+          className={`font-black tracking-tight leading-tight inline-flex items-center gap-2 justify-center drop-shadow-md mb-1.5 ${!titleStyle.fontSize ? 'text-2xl sm:text-4xl' : ''
+            } ${fontClass} glow-title`}
           style={titleStyle}
         >
           {parsed.icon && parsed.icon !== 'none' && (
@@ -363,9 +359,8 @@ export function HeroSection({ section, product, isAlt = false, logoUrl }: any) {
   return (
     <section
       id="hero-section"
-      className={`relative overflow-hidden pt-0 pb-6 sm:pb-10 transition-colors ${
-        !parsed.backgroundColor ? (isAlt ? 'bg-slate-50/75' : 'bg-white') : ''
-      }`}
+      className={`relative overflow-hidden pt-0 pb-6 sm:pb-10 transition-colors ${!parsed.backgroundColor ? (isAlt ? 'bg-slate-50/75' : 'bg-white') : ''
+        }`}
       style={parsed.backgroundColor ? { backgroundColor: parsed.backgroundColor } : undefined}
     >
       <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px] opacity-40 pointer-events-none"></div>
@@ -413,21 +408,19 @@ export function HeroSection({ section, product, isAlt = false, logoUrl }: any) {
 
                 return (
                   <div
-                    className={`group relative w-full bg-gray-900 overflow-hidden rounded-none sm:rounded-3xl shadow-xl sm:border border-gray-100/60 ${
-                      isAuto ? 'aspect-auto' : ''
-                    }`}
+                    className={`group relative w-full bg-gray-900 overflow-hidden rounded-none sm:rounded-3xl shadow-xl sm:border border-gray-100/60 ${isAuto ? 'aspect-auto' : ''
+                      }`}
                     style={aspectStyle ? { aspectRatio: aspectStyle } : undefined}
                   >
                     <img
                       src={allImages[0]}
                       alt="Hero Image"
-                      className={`w-full ${
-                        isAuto
+                      className={`w-full ${isAuto
                           ? 'h-auto block'
                           : parsed.imageFit === 'contain'
-                          ? 'h-full object-contain'
-                          : 'h-full object-cover'
-                      } transition-all duration-500 group-hover:scale-[1.01]`}
+                            ? 'h-full object-contain'
+                            : 'h-full object-cover'
+                        } transition-all duration-500 group-hover:scale-[1.01]`}
                       fetchPriority="high"
                       loading="eager"
                       decoding="async"
