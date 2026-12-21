@@ -110,8 +110,8 @@ export function DeliveryClient({ initialWilayas, initialCompanies, initialPrices
               <th className="px-4 py-3 w-16">Code</th>
               <th className="px-4 py-3">Wilaya</th>
               <th className="px-4 py-3 w-24 text-center">Active</th>
-              <th className="px-4 py-3 w-32">Home (DA)</th>
-              <th className="px-4 py-3 w-32">Office (DA)</th>
+              <th className="px-4 py-3 w-32">Home (ألف)</th>
+              <th className="px-4 py-3 w-32">Office (ألف)</th>
               <th className="px-4 py-3 w-24">Action</th>
             </tr>
           </thead>
@@ -133,6 +133,7 @@ export function DeliveryClient({ initialWilayas, initialCompanies, initialPrices
                   <td className="px-4 py-3">
                     <Input 
                       type="number" 
+                      step="0.01"
                       className="h-8 p-1 text-center" 
                       value={price.home_price} 
                       onChange={(e) => handlePriceChange(wilaya.id, 'home_price', e.target.value)}
@@ -141,6 +142,7 @@ export function DeliveryClient({ initialWilayas, initialCompanies, initialPrices
                   <td className="px-4 py-3">
                     <Input 
                       type="number" 
+                      step="0.01"
                       className="h-8 p-1 text-center" 
                       value={price.office_price} 
                       onChange={(e) => handlePriceChange(wilaya.id, 'office_price', e.target.value)}

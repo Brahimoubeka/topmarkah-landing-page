@@ -255,7 +255,7 @@ export function OffersSection({ section, offers, isAlt = false }: any) {
                         >
                           {offer.price}
                         </span>
-                        <span className="text-sm sm:text-base font-bold text-gray-500">DA</span>
+                        <span className="text-sm sm:text-base font-bold text-gray-500">ألف</span>
                         {offer.old_price > 0 && (
                           <span
                             className="font-bold line-through decoration-red-500/80 mr-2"
@@ -264,7 +264,7 @@ export function OffersSection({ section, offers, isAlt = false }: any) {
                               fontSize: bodySize ? `calc(${bodySize} + 1px)` : '0.95rem',
                             }}
                           >
-                            {offer.old_price} DA
+                            {offer.old_price} ألف
                           </span>
                         )}
                       </div>

@@ -119,8 +119,8 @@ export function OrdersClient({ initialOrders }: { initialOrders: Order[] }) {
                       <div className="text-gray-500 text-xs">Qty: {order.quantity}</div>
                     </td>
                     <td className="px-4 py-3">
-                      <div className="font-medium">{order.total_price} DA</div>
-                      <div className="text-gray-500 text-xs">Del: {order.delivery_price} DA</div>
+                      <div className="font-medium">{order.total_price} ألف</div>
+                      <div className="text-gray-500 text-xs">Del: {order.delivery_price} ألف</div>
                     </td>
                     <td className="px-4 py-3">
                       <select
@@ -163,8 +163,8 @@ City: ${order.wilaya_name_snapshot}
 Delivery: ${order.delivery_method === 'home' ? 'Home' : 'Office (Stop Desk)'}
 Offer: ${order.offer_name_snapshot}
 Quantity: ${order.quantity}
-Delivery Price: ${order.delivery_price} DA
-Total Order: ${order.total_price} DA`;
+Delivery Price: ${order.delivery_price} ألف
+Total Order: ${order.total_price} ألف`;
                                 navigator.clipboard.writeText(text);
                                 alert('Order copied to clipboard!');
                               }}
@@ -220,8 +220,8 @@ Total Order: ${order.total_price} DA`;
                                 </ul>
 
                                 <div className="mt-4 pt-4 border-t border-blue-200 flex items-baseline gap-2">
-                                  <span className="text-xl font-bold text-blue-600">{order.offers.price} DA</span>
-                                  {order.offers.old_price > 0 && <span className="text-sm text-gray-400 line-through">{order.offers.old_price} DA</span>}
+                                  <span className="text-xl font-bold text-blue-600">{order.offers.price} ألف</span>
+                                  {order.offers.old_price > 0 && <span className="text-sm text-gray-400 line-through">{order.offers.old_price} ألف</span>}
                                 </div>
                               </div>
                             ) : (
@@ -237,15 +237,15 @@ Total Order: ${order.total_price} DA`;
                             <div className="space-y-1 text-sm max-w-sm ml-auto">
                               <div className="flex justify-between items-center text-gray-400">
                                 <span>Offer Price ({order.quantity}x):</span>
-                                <span>{(order.total_price - order.delivery_price)} DA</span>
+                                <span>{(order.total_price - order.delivery_price)} ألف</span>
                               </div>
                               <div className="flex justify-between items-center text-gray-400">
                                 <span>Delivery Fee:</span>
-                                <span>{order.delivery_price} DA</span>
+                                <span>{order.delivery_price} ألف</span>
                               </div>
                               <div className="flex justify-between items-center font-bold text-emerald-400 text-base pt-2 mt-2 border-t border-gray-700">
                                 <span>Total:</span>
-                                <span>{order.total_price} DA</span>
+                                <span>{order.total_price} ألف</span>
                               </div>
                             </div>
                           </div>

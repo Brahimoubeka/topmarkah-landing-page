@@ -398,13 +398,13 @@ export function ProductForm({ initialData, existingMedia = [] }: {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="price">السعر / Price (DA) [اختياري - Optional]</Label>
+            <Label htmlFor="price">السعر / Price (ألف) [اختياري - Optional]</Label>
             <Input id="price" type="number" step="0.01" {...form.register('price', { valueAsNumber: true })} placeholder="0" />
             {form.formState.errors.price?.message && <p className="text-sm text-red-500">{form.formState.errors.price.message as string}</p>}
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="old_price">السعر القديم / Old Price (DA) [اختياري - Optional]</Label>
+            <Label htmlFor="old_price">السعر القديم / Old Price (ألف) [اختياري - Optional]</Label>
             <Input id="old_price" type="number" step="0.01" {...form.register('old_price', { valueAsNumber: true })} placeholder="0" />
           </div>
         </div>

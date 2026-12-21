@@ -218,10 +218,10 @@ export function OrderForm({ offers, wilayas, deliveryPrices, defaultCompanyId }:
                   
                   <div className="flex justify-between items-end mt-4 pt-3 border-t border-gray-100/90">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-2xl font-black text-primary glow-price">{offer.price} DA</span>
+                      <span className="text-2xl font-black text-primary glow-price">{offer.price} ألف</span>
                       {offer.old_price > 0 && (
                         <span className="text-sm font-bold text-red-500 line-through decoration-red-500/80 mr-2">
-                          {offer.old_price} DA
+                          {offer.old_price} ألف
                         </span>
                       )}
                     </div>
@@ -372,7 +372,7 @@ export function OrderForm({ offers, wilayas, deliveryPrices, defaultCompanyId }:
           <div className="space-y-3 text-sm">
             <div className="flex justify-between items-center">
               <span className="text-gray-400">سعر العرض</span>
-              <span className="font-medium">{offers.find((o:any)=>o.id===selectedOffer)?.price * quantity || 0} DA</span>
+              <span className="font-medium">{offers.find((o:any)=>o.id===selectedOffer)?.price * quantity || 0} ألف</span>
             </div>
             {selectedWilaya && (
               <div className="flex justify-between items-center">
@@ -389,14 +389,14 @@ export function OrderForm({ offers, wilayas, deliveryPrices, defaultCompanyId }:
                     )
                   }
                   return (
-                    <span className="font-medium">{deliveryCost > 0 ? `${deliveryCost} DA` : 'مجاني'}</span>
+                    <span className="font-medium">{deliveryCost > 0 ? `${deliveryCost} ألف` : 'مجاني'}</span>
                   )
                 })()}
               </div>
             )}
             <div className="pt-4 mt-2 border-t border-gray-700 flex justify-between items-center">
               <span className="text-lg font-bold">المجموع الكلي</span>
-              <span className="text-2xl sm:text-3xl font-black text-emerald-400 glow-price">{calculatedTotal} DA</span>
+              <span className="text-2xl sm:text-3xl font-black text-emerald-400 glow-price">{calculatedTotal} ألف</span>
             </div>
           </div>
         </div>

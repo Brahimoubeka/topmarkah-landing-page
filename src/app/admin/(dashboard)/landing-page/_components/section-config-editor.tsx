@@ -1240,7 +1240,7 @@ export function SectionConfigEditor({
                               />
                               <span className="text-xs">{off.name}</span>
                             </div>
-                            <span className="text-xs font-bold font-mono text-blue-700">{off.price} DA</span>
+                            <span className="text-xs font-bold font-mono text-blue-700">{off.price} ألف</span>
                           </label>
                         )
                       })}

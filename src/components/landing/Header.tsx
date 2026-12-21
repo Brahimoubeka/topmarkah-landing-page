@@ -7,10 +7,10 @@ export function Header({ logoUrl }: { logoUrl?: string | null }) {
           <img
             src={logoUrl}
             alt="Logo"
-            className="h-14 sm:h-20 w-auto max-w-[115px] sm:max-w-[200px] object-contain object-left drop-shadow-sm"
+            className="h-20 sm:h-28 w-auto max-w-[150px] sm:max-w-[280px] object-contain object-left drop-shadow-sm"
           />
         ) : (
-          <div className="h-14 w-14 sm:h-20 sm:w-20 bg-gray-50 rounded-xl flex items-center justify-center text-xs sm:text-sm font-bold text-gray-400 border border-gray-200/60 shadow-sm">
+          <div className="h-20 w-20 sm:h-28 sm:w-28 bg-gray-50 rounded-xl flex items-center justify-center text-xs sm:text-sm font-bold text-gray-400 border border-gray-200/60 shadow-sm">
             شعار
           </div>
         )}

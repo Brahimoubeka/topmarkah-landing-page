@@ -282,10 +282,10 @@ export function HeroSection({ section, product, isAlt = false, logoUrl }: any) {
           <img
             src={logoUrl}
             alt="Logo"
-            className="h-14 sm:h-20 w-auto max-w-[115px] sm:max-w-[200px] object-contain object-left drop-shadow-lg"
+            className="h-20 sm:h-28 w-auto max-w-[150px] sm:max-w-[280px] object-contain object-left drop-shadow-lg"
           />
         ) : (
-          <div className="h-14 w-14 sm:h-20 sm:w-20 bg-white/15 backdrop-blur-md rounded-xl flex items-center justify-center text-xs sm:text-sm font-bold text-white border border-white/25 shadow-sm">
+          <div className="h-20 w-20 sm:h-28 sm:w-28 bg-white/15 backdrop-blur-md rounded-xl flex items-center justify-center text-xs sm:text-sm font-bold text-white border border-white/25 shadow-sm">
             شعار
           </div>
         )}
@@ -327,10 +327,10 @@ export function HeroSection({ section, product, isAlt = false, logoUrl }: any) {
           <span className="text-2xl sm:text-4xl font-black text-amber-400 glow-price">
             {product.price}
           </span>
-          <span className="text-xs sm:text-sm font-bold text-gray-300">DA</span>
+          <span className="text-xs sm:text-sm font-bold text-gray-300">ألف</span>
           {product.old_price > 0 && (
             <span className="text-xs sm:text-sm font-bold text-red-400 line-through decoration-red-400/80 mr-1.5">
-              {product.old_price} DA
+              {product.old_price} ألف
             </span>
           )}
         </div>

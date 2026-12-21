@@ -108,7 +108,7 @@ export function SettingsForm({ initialSettings }: { initialSettings: any }) {
               <Input 
                 value={settings.currency || ''} 
                 onChange={(e) => updateField('currency', e.target.value)} 
-                placeholder="e.g. DA"
+                placeholder="e.g. ألف"
               />
             </div>
             <div className="space-y-2">

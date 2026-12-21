@@ -78,7 +78,7 @@ export default async function AdminDashboard() {
                     {recentOrders.map((order) => (
                       <tr key={order.id} className="border-b last:border-0">
                         <td className="px-4 py-3 font-medium text-gray-900">{order.customer_name}</td>
-                        <td className="px-4 py-3">{order.total_price} DA</td>
+                        <td className="px-4 py-3">{order.total_price} ألف</td>
                         <td className="px-4 py-3">
                           <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize
                             ${order.status === 'delivered' ? 'bg-green-100 text-green-800' : 
