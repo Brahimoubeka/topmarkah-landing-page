@@ -134,7 +134,7 @@ function ImageSlideshow({
         />
 
         {/* ── TOP GRADIENT SHADE ── */}
-        <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-black/80 via-black/25 to-transparent pointer-events-none" />
+        <div className="absolute top-0 inset-x-0 h-28 sm:h-32 bg-gradient-to-b from-black/80 via-black/30 to-transparent pointer-events-none" />
 
         {/* ── SMOOTH FADING DARK FROM BOTTOM UP THROUGH THE TITLE & DESCRIPTION ── */}
         <div className="absolute inset-x-0 bottom-0 h-4/5 sm:h-3/4 bg-gradient-to-t from-gray-950 via-gray-950/75 via-45% to-transparent pointer-events-none transition-opacity duration-300">
@@ -273,23 +273,27 @@ export function HeroSection({ section, product, isAlt = false, logoUrl }: any) {
   const heroTitle = parsed.hideTitle ? null : (parsed.title || product?.name)
   const heroDescription = parsed.body || parsed.subtitle
 
-  // Top floating overlay: Logo & topmarkah phrase
+  // Top floating overlay: Logo (left) & topmarkah phrase (center)
   const renderTopOverlay = () => (
-    <div className="relative flex items-center justify-between w-full px-1 sm:px-2 py-0.5 pointer-events-auto">
-      {/* Logo */}
-      <div className="flex items-center">
+    <div className="relative flex items-center justify-between w-full px-1 sm:px-2 py-0.5 pointer-events-auto" dir="ltr">
+      {/* Logo on the left */}
+      <div className="flex items-center shrink-0">
         {logoUrl ? (
-          <img src={logoUrl} alt="Logo" className="h-8 sm:h-11 w-auto object-contain drop-shadow-md" />
+          <img
+            src={logoUrl}
+            alt="Logo"
+            className="h-14 sm:h-20 w-auto max-w-[115px] sm:max-w-[200px] object-contain object-left drop-shadow-lg"
+          />
         ) : (
-          <div className="h-8 w-8 sm:h-10 sm:w-10 bg-white/15 backdrop-blur-md rounded-xl flex items-center justify-center text-[10px] sm:text-xs font-bold text-white border border-white/25 shadow-sm">
+          <div className="h-14 w-14 sm:h-20 sm:w-20 bg-white/15 backdrop-blur-md rounded-xl flex items-center justify-center text-xs sm:text-sm font-bold text-white border border-white/25 shadow-sm">
             شعار
           </div>
         )}
       </div>
 
       {/* Top Center: topmarkah phrase */}
-      <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2">
-        <span className="text-white/95 font-medium text-xs sm:text-sm tracking-[0.2em] uppercase bg-black/40 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/20 shadow-sm">
+      <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 pointer-events-none">
+        <span className="text-white/95 font-medium text-[10px] sm:text-sm tracking-[0.12em] sm:tracking-[0.2em] uppercase bg-black/40 backdrop-blur-md px-2.5 sm:px-3.5 py-1 rounded-full border border-white/20 shadow-sm whitespace-nowrap">
           topmarkahWomen
         </span>
       </div>
@@ -427,7 +431,7 @@ export function HeroSection({ section, product, isAlt = false, logoUrl }: any) {
                     />
 
                     {/* ── TOP GRADIENT SHADE ── */}
-                    <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-black/80 via-black/25 to-transparent pointer-events-none" />
+                    <div className="absolute top-0 inset-x-0 h-28 sm:h-32 bg-gradient-to-b from-black/80 via-black/30 to-transparent pointer-events-none" />
 
                     {/* ── SMOOTH FADING DARK FROM BOTTOM UP THROUGH THE TITLE & DESCRIPTION ── */}
                     <div className="absolute inset-x-0 bottom-0 h-4/5 sm:h-3/4 bg-gradient-to-t from-gray-950 via-gray-950/75 via-45% to-transparent pointer-events-none transition-opacity duration-300">

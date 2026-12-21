@@ -184,20 +184,20 @@ export default async function LandingPage() {
 
       {/* ── TOP RED BAR ── */}
       {settings?.whatsapp && (
-        <div className="sticky top-0 w-full z-50 bg-red-600 text-white overflow-hidden py-2 text-sm sm:text-base font-bold flex shadow-md" dir="ltr">
+        <div className="sticky top-0 w-full z-50 bg-red-600 text-white overflow-hidden py-2 text-sm sm:text-base font-bold flex whitespace-nowrap shadow-md" dir="ltr">
           <div className="animate-marquee">
             {/* First Half */}
-            <div className="flex shrink-0">
+            <div className="flex shrink-0 whitespace-nowrap">
               {Array(6).fill(0).map((_, i) => (
-                <span key={`first-${i}`} className="mx-4 sm:mx-8">
+                <span key={`first-${i}`} className="mx-4 sm:mx-8 whitespace-nowrap">
                   للطلب عبر الهاتف أو الاستفسار يمكنك التواصل عبر: <span className="text-yellow-300 mx-2 tracking-wider" dir="ltr">{settings.whatsapp}</span>
                 </span>
               ))}
             </div>
             {/* Second Half (Exact Copy) */}
-            <div className="flex shrink-0">
+            <div className="flex shrink-0 whitespace-nowrap">
               {Array(6).fill(0).map((_, i) => (
-                <span key={`second-${i}`} className="mx-4 sm:mx-8">
+                <span key={`second-${i}`} className="mx-4 sm:mx-8 whitespace-nowrap">
                   للطلب عبر الهاتف أو الاستفسار يمكنك التواصل عبر: <span className="text-yellow-300 mx-2 tracking-wider" dir="ltr">{settings.whatsapp}</span>
                 </span>
               ))}

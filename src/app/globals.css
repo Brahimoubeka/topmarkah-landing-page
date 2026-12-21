@@ -47,13 +47,17 @@ body {
 }
 
 @keyframes marquee {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0%); }
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0%, 0, 0); }
 }
 
 .animate-marquee {
   display: flex;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
   width: max-content;
+  white-space: nowrap;
+  will-change: transform;
   animation: marquee 15s linear infinite;
 }
 
@@ -78,8 +82,7 @@ body {
   .glow-price,
   .glow-button,
   .glow-badge,
-  .animate-wave-glow,
-  .animate-marquee {
+  .animate-wave-glow {
     animation: none !important;
   }
 }
