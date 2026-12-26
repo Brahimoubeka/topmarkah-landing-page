@@ -22,8 +22,11 @@ export function OrderForm({ offers, wilayas, deliveryPrices, defaultCompanyId }:
   const [deliveryCost, setDeliveryCost] = useState<number>(0)
 
   const customerNameInputRef = useRef<HTMLInputElement>(null)
+  const phoneInputRef = useRef<HTMLInputElement>(null)
   const trackedOrderIdRef = useRef<string | null>(null)
   const [isNameHighlighted, setIsNameHighlighted] = useState(false)
+  const [nameError, setNameError] = useState<string | null>(null)
+  const [phoneError, setPhoneError] = useState<string | null>(null)
 
   const handleSelectOfferCard = (offerId: string) => {
     setSelectedOffer(offerId)
@@ -139,8 +142,43 @@ export function OrderForm({ offers, wilayas, deliveryPrices, defaultCompanyId }:
     )
   }
 
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const formData = new FormData(e.currentTarget)
+    const rawName = String(formData.get('customer_name') || '').trim()
+    const letterCount = (rawName.match(/\p{L}/gu) || []).length
+    const rawPhone = String(formData.get('phone') || '')
+    const cleanedPhone = rawPhone.replace(/[\s\-().]/g, '')
+    const isValidDzPhone = /^(0[567]\d{8}|[567]\d{8})$/.test(cleanedPhone)
+
+    let hasError = false
+
+    if (letterCount < 3) {
+      setNameError('يرجى إدخال اسم صحيح يحتوي على 3 أحرف على الأقل')
+      hasError = true
+    } else {
+      setNameError(null)
+    }
+
+    if (!isValidDzPhone) {
+      setPhoneError('يرجى إدخال رقم هاتف جزائري صحيح يبدأ بـ 05 أو 06 أو 07 (10 أرقام، أو 9 أرقام بدون الصفر)')
+      hasError = true
+    } else {
+      setPhoneError(null)
+    }
+
+    if (hasError) {
+      e.preventDefault()
+      if (letterCount < 3) {
+        customerNameInputRef.current?.focus()
+      } else {
+        phoneInputRef.current?.focus()
+      }
+      return
+    }
+  }
+
   return (
-    <form action={formAction} className="bg-white rounded-3xl p-6 md:p-8 relative overflow-hidden">
+    <form action={formAction} onSubmit={handleFormSubmit} className="bg-white rounded-3xl p-6 md:p-8 relative overflow-hidden">
       {/* Decorative blobs */}
       <div className="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 rounded-full bg-primary/5 opacity-50 blur-2xl"></div>
       <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-32 h-32 rounded-full bg-emerald-50 opacity-50 blur-2xl"></div>
@@ -322,13 +360,23 @@ export function OrderForm({ offers, wilayas, deliveryPrices, defaultCompanyId }:
               id="customer_name"
               name="customer_name"
               required
+              onChange={() => {
+                if (nameError) setNameError(null)
+              }}
               className={`h-12 bg-gray-50/50 border-gray-200 text-base sm:text-sm focus:bg-white focus:ring-2 focus:ring-blue-500 transition-all duration-300 rounded-xl ${
-                isNameHighlighted
+                nameError
+                  ? 'border-red-500 ring-2 ring-red-200 bg-red-50/40'
+                  : isNameHighlighted
                   ? 'ring-4 ring-blue-500/50 border-blue-600 bg-blue-50/40 shadow-lg scale-[1.01]'
                   : ''
               }`}
               placeholder="الاسم واللقب"
             />
+            {nameError && (
+              <p className="text-xs font-semibold text-red-600 leading-relaxed">
+                {nameError}
+              </p>
+            )}
           </div>
 
           <div className="space-y-2">
@@ -336,14 +384,27 @@ export function OrderForm({ offers, wilayas, deliveryPrices, defaultCompanyId }:
               <Phone className="w-4 h-4 mr-2 text-secondary" /> رقم الهاتف
             </Label>
             <Input
+              ref={phoneInputRef}
               id="phone"
               name="phone"
               type="tel"
+              inputMode="tel"
               required
-              className="h-12 bg-gray-50/50 border-gray-200 focus:bg-white focus:ring-2 focus:ring-blue-500 transition-colors rounded-xl text-left text-base sm:text-sm"
+              maxLength={14}
+              onChange={() => {
+                if (phoneError) setPhoneError(null)
+              }}
+              className={`h-12 bg-gray-50/50 border-gray-200 focus:bg-white focus:ring-2 focus:ring-blue-500 transition-colors rounded-xl text-left text-base sm:text-sm ${
+                phoneError ? 'border-red-500 ring-2 ring-red-200 bg-red-50/40' : ''
+              }`}
               dir="ltr"
-              placeholder="05..."
+              placeholder="05 / 06 / 07..."
             />
+            {phoneError && (
+              <p className="text-xs font-semibold text-red-600 leading-relaxed">
+                {phoneError}
+              </p>
+            )}
           </div>
 
           {/* Delivery Info */}

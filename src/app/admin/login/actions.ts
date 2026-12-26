@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { isOrdersOnlyEmail } from '@/lib/admin-auth'
 
 export async function login(formData: FormData) {
   const supabase = await createClient()
@@ -19,7 +20,7 @@ export async function login(formData: FormData) {
   }
 
   revalidatePath('/', 'layout')
-  redirect('/admin')
+  redirect(isOrdersOnlyEmail(data.email) ? '/admin/orders' : '/admin')
 }
 
 export async function resetPassword(formData: FormData) {

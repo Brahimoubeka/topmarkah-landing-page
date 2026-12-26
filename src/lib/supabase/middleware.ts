@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { isOrdersOnlyEmail } from '@/lib/admin-auth'
 
 export async function updateSession(request: NextRequest) {
   const pathname = request.nextUrl.pathname
@@ -53,6 +54,8 @@ export async function updateSession(request: NextRequest) {
 
   const isLoginRoute = pathname === '/admin/login'
   const isResetPasswordRoute = pathname === '/admin/reset-password'
+  const isOrdersRoute = pathname === '/admin/orders' || pathname.startsWith('/admin/orders/')
+  const userIsOrdersOnly = isOrdersOnlyEmail(user?.email)
 
   if (isAdminRoute && !isLoginRoute && !isResetPasswordRoute && !user) {
     const url = request.nextUrl.clone()
@@ -62,13 +65,12 @@ export async function updateSession(request: NextRequest) {
 
   if (isLoginRoute && user) {
     const url = request.nextUrl.clone()
-    url.pathname = '/admin'
+    url.pathname = userIsOrdersOnly ? '/admin/orders' : '/admin'
     return NextResponse.redirect(url)
   }
 
   // If a user is logged in, verify they are actually an admin
-  // For production, we should check the `public.admins` table
-  // to ensure they aren't just a regular authenticated user who navigated to /admin
+  // and enforce orders-only route access when applicable.
   if (isAdminRoute && !isLoginRoute && !isResetPasswordRoute && user) {
     const { data: adminData } = await supabase
       .from('admins')
@@ -81,6 +83,13 @@ export async function updateSession(request: NextRequest) {
       await supabase.auth.signOut()
       const url = request.nextUrl.clone()
       url.pathname = '/admin/login'
+      return NextResponse.redirect(url)
+    }
+
+    // Restrict orders-only admin accounts strictly to /admin/orders
+    if (userIsOrdersOnly && !isOrdersRoute) {
+      const url = request.nextUrl.clone()
+      url.pathname = '/admin/orders'
       return NextResponse.redirect(url)
     }
   }

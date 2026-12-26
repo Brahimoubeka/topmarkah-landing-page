@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { 
@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { createClient } from '@/lib/supabase/client'
+import { isOrdersOnlyEmail } from '@/lib/admin-auth'
 
 const navigation = [
   { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
@@ -30,9 +31,25 @@ const navigation = [
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [ordersOnly, setOrdersOnly] = useState<boolean>(true)
   const pathname = usePathname()
   const router = useRouter()
   const supabase = createClient()
+
+  useEffect(() => {
+    let active = true
+    supabase.auth.getUser().then(({ data }) => {
+      if (!active) return
+      setOrdersOnly(isOrdersOnlyEmail(data.user?.email))
+    })
+    return () => {
+      active = false
+    }
+  }, [supabase])
+
+  const visibleNavigation = ordersOnly
+    ? navigation.filter((item) => item.href === '/admin/orders')
+    : navigation
 
   async function handleLogout() {
     await supabase.auth.signOut()
@@ -68,7 +85,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
         
         <nav className="flex flex-1 flex-col overflow-y-auto px-4 py-4 space-y-1">
-          {navigation.map((item) => {
+          {visibleNavigation.map((item) => {
             const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`) && item.href !== '/admin'
             return (
               <Link

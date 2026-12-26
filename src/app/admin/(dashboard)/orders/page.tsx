@@ -14,12 +14,12 @@ export default async function OrdersPage() {
     .order('created_at', { ascending: false })
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6 text-slate-900">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-bold tracking-tight text-gray-900">Orders</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Orders</h1>
       </div>
 
-      <div className="bg-white shadow-sm ring-1 ring-gray-900/5 sm:rounded-xl p-4 sm:p-6">
+      <div className="bg-white text-slate-900 shadow-sm ring-1 ring-slate-900/10 rounded-xl p-3 sm:p-6">
         <OrdersClient initialOrders={orders || []} />
       </div>
     </div>

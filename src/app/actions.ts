@@ -3,12 +3,28 @@
 import { createClient } from '@/lib/supabase/server'
 import { z } from 'zod'
 
+const ALGERIAN_PHONE_REGEX = /^(0[567]\d{8}|[567]\d{8})$/
+const NAME_ERROR_MESSAGE = 'يرجى إدخال اسم صحيح يحتوي على 3 أحرف على الأقل'
+const PHONE_ERROR_MESSAGE =
+  'يرجى إدخال رقم هاتف جزائري صحيح يبدأ بـ 05 أو 06 أو 07 (10 أرقام، أو 9 أرقام بدون الصفر)'
+
 const orderSchema = z.object({
-  customer_name: z.string().min(2, 'Name is required'),
-  phone: z.string().min(8, 'Valid phone number is required'),
-  wilaya_id: z.string().min(1, 'Wilaya is required'),
-  offer_id: z.string().min(1, 'Offer is required'),
-  quantity: z.coerce.number().min(1, 'Quantity must be at least 1'),
+  customer_name: z
+    .string()
+    .transform((val) => val.trim())
+    .refine((val) => (val.match(/\p{L}/gu) || []).length >= 3, {
+      message: NAME_ERROR_MESSAGE,
+    }),
+  phone: z
+    .string()
+    .transform((val) => val.replace(/[\s\-().]/g, ''))
+    .refine((val) => ALGERIAN_PHONE_REGEX.test(val), {
+      message: PHONE_ERROR_MESSAGE,
+    })
+    .transform((val) => (val.length === 9 ? `0${val}` : val)),
+  wilaya_id: z.string().min(1, 'يرجى اختيار الولاية'),
+  offer_id: z.string().min(1, 'يرجى اختيار العرض'),
+  quantity: z.coerce.number().min(1, 'الكمية يجب أن تكون 1 على الأقل'),
   delivery_method: z.enum(['home', 'office']),
 })
 
@@ -79,7 +95,11 @@ export async function submitOrder(prevState: any, formData: FormData) {
   } catch (error: any) {
     console.error('Validation error:', error)
     if (error instanceof z.ZodError) {
-      return { success: false, message: (error as any).errors[0].message }
+      const zErr = error as any
+      return {
+        success: false,
+        message: zErr.issues?.[0]?.message || zErr.errors?.[0]?.message || 'بيانات غير صالحة.',
+      }
     }
     return { success: false, message: 'An unexpected error occurred.' }
   }
