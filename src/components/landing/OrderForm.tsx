@@ -22,6 +22,7 @@ export function OrderForm({ offers, wilayas, deliveryPrices, defaultCompanyId }:
   const [deliveryCost, setDeliveryCost] = useState<number>(0)
 
   const customerNameInputRef = useRef<HTMLInputElement>(null)
+  const trackedOrderIdRef = useRef<string | null>(null)
   const [isNameHighlighted, setIsNameHighlighted] = useState(false)
 
   const handleSelectOfferCard = (offerId: string) => {
@@ -81,6 +82,45 @@ export function OrderForm({ offers, wilayas, deliveryPrices, defaultCompanyId }:
     setDeliveryCost(delCost)
     setCalculatedTotal(total)
   }, [selectedOffer, selectedWilaya, deliveryMethod, quantity, offers, deliveryPrices, defaultCompanyId])
+
+  // Fire Meta Pixel Purchase event strictly once per unique order ID
+  useEffect(() => {
+    if (!state?.success || !state?.orderId) return
+
+    const orderId = String(state.orderId)
+    if (trackedOrderIdRef.current === orderId) return
+
+    const storageKey = `tm_purchase_${orderId}`
+    try {
+      if (window.sessionStorage.getItem(storageKey)) {
+        trackedOrderIdRef.current = orderId
+        return
+      }
+      window.sessionStorage.setItem(storageKey, '1')
+    } catch {
+      // Ignore storage errors (e.g. private browsing)
+    }
+
+    trackedOrderIdRef.current = orderId
+
+    const fbq = (window as any).fbq
+    if (typeof fbq === 'function') {
+      // Prices are stored in "ألف" (10 DZD per unit, e.g. 250 ألف = 2500 DZD)
+      const valueInDzd = Number((Number(calculatedTotal || 0) * 10).toFixed(2))
+      fbq(
+        'track',
+        'Purchase',
+        {
+          value: valueInDzd,
+          currency: 'DZD',
+          content_type: 'product',
+          content_ids: selectedOffer ? [String(selectedOffer)] : [],
+          num_items: Number(quantity) || 1,
+        },
+        { eventID: orderId }
+      )
+    }
+  }, [state?.success, state?.orderId, calculatedTotal, selectedOffer, quantity])
 
   if (state?.success) {
     return (

@@ -150,6 +150,9 @@ export default async function LandingPage() {
   // Helper to check if a section is active
   const isActive = (id: string) => !!sectionMap[id]
 
+  // Sanitize Meta Pixel ID (digits only) and fall back to default pixel ID
+  const pixelId = (settings?.meta_pixel_id?.trim() || '2308743116369037').replace(/\D/g, '')
+
   return (
     <div 
       className="min-h-screen bg-white text-gray-900 font-sans" 
@@ -165,21 +168,35 @@ export default async function LandingPage() {
         backgroundColor: 'var(--background-color)',
       } as React.CSSProperties}
     >
-      {settings?.meta_pixel_id && (
-        <Script id="meta-pixel" strategy="lazyOnload">
-          {`
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-            n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t,s)}(window, document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '${settings.meta_pixel_id}');
-            fbq('track', 'PageView');
-          `}
-        </Script>
+      {pixelId && (
+        <>
+          <Script id="meta-pixel" strategy="afterInteractive">
+            {`
+              !function(f,b,e,v,n,t,s)
+              {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+              n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+              if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+              n.queue=[];t=b.createElement(e);t.async=!0;
+              t.src=v;s=b.getElementsByTagName(e)[0];
+              s.parentNode.insertBefore(t,s)}(window, document,'script',
+              'https://connect.facebook.net/en_US/fbevents.js');
+              if(!window.__tmMetaPixelInit){
+                window.__tmMetaPixelInit='${pixelId}';
+                fbq('init', '${pixelId}');
+                fbq('track', 'PageView');
+              }
+            `}
+          </Script>
+          <noscript>
+            <img
+              height="1"
+              width="1"
+              style={{ display: 'none' }}
+              src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`}
+              alt=""
+            />
+          </noscript>
+        </>
       )}
 
       {/* ── TOP RED BAR ── */}
